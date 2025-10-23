@@ -103,6 +103,7 @@ class Adapter(persist.Adapter):
         self._session.add(line)
 
     def _commit(self):
+        """TODO: Implement this function"""
         self._session.commit()
 
     def save_policy(self, model):
