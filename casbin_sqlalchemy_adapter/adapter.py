@@ -158,7 +158,7 @@ class Adapter(persist.Adapter):
         query = query.filter(self._db_class.ptype == ptype)
         if not (0 <= field_index <= 5):
             return False
-        if not (1 <= field_index + len(field_values) <= 6):
+        if not (1 <= len(field_values) + field_index <= 6):
             return False
         for i, v in enumerate(field_values):
             if v != '':
