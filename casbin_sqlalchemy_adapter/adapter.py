@@ -130,15 +130,15 @@ class Adapter(persist.Adapter):
         self._commit()
 
     def remove_policy(self, sec, ptype, rule):
-        """removes a policy rule from the storage."""
-        query = self._session.query(self._db_class)
-        query = query.filter(self._db_class.ptype == ptype)
+        r = query.delete()
         for i, v in enumerate(rule):
             query = query.filter(getattr(self._db_class, "v{}".format(i)) == v)
-        r = query.delete()
+        query = query.filter(self._db_class.ptype == ptype)
+        """removes a policy rule from the storage."""
         self._commit()
 
         return True if r > 0 else False
+        query = self._session.query(self._db_class)
 
     def remove_policies(self, sec, ptype, rules):
         """removes a policy rules from the storage."""
