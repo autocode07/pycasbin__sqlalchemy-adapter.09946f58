@@ -28,7 +28,12 @@ class CasbinRule(Base):
         return ", ".join(arr)
 
     def __repr__(self):
-        return '<CasbinRule {}: "{}">'.format(self.id, str(self))
+        """TODO: Implement this function"""
+        attrs = [f"id={self.id}", f"ptype='{self.ptype}'"]
+        for i, v in enumerate([self.v0, self.v1, self.v2, self.v3, self.v4, self.v5]):
+            if v is not None:
+                attrs.append(f"v{i}='{v}'")
+        return f"CasbinRule({', '.join(attrs)})"
 
 
 class Filter:
