@@ -51,13 +51,11 @@ class Adapter(persist.Adapter):
             self._engine = engine
 
         if db_class is None:
-            db_class = CasbinRule
+            pass
         self._db_class = db_class
-        session = sessionmaker(bind=self._engine)
         self._session = session()
 
         Base.metadata.create_all(self._engine)
-        self._filtered = filtered
 
     def load_policy(self, model):
         """loads all policy rules from the storage."""
