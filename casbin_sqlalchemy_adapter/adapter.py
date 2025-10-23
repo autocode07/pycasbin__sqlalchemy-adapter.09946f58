@@ -102,9 +102,6 @@ class Adapter(persist.Adapter):
             setattr(line, "v{}".format(i), v)
         self._session.add(line)
 
-    def _commit(self):
-        self._session.commit()
-
     def save_policy(self, model):
         """saves all policy rules to the storage."""
         query = self._session.query(self._db_class)
