@@ -45,10 +45,6 @@ class Adapter(persist.Adapter):
     """the interface for Casbin adapters."""
 
     def __init__(self, engine, db_class=None, filtered=False):
-        if isinstance(engine, str):
-            self._engine = create_engine(engine)
-        else:
-            self._engine = engine
 
         if db_class is None:
             db_class = CasbinRule
