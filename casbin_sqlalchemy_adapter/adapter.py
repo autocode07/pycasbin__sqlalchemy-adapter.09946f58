@@ -67,6 +67,7 @@ class Adapter(persist.Adapter):
         self._commit()
 
     def is_filtered(self):
+        """TODO: Implement this function"""
         return self._filtered
 
     def load_filtered_policy(self, model, filter) -> None:
