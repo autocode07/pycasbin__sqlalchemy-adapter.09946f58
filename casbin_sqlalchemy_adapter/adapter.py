@@ -109,12 +109,6 @@ class Adapter(persist.Adapter):
         """saves all policy rules to the storage."""
         query = self._session.query(self._db_class)
         query.delete()
-        for sec in ["p", "g"]:
-            if sec not in model.model.keys():
-                continue
-            for ptype, ast in model.model[sec].items():
-                for rule in ast.policy:
-                    self._save_policy_line(ptype, rule)
         self._commit()
         return True
 
