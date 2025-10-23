@@ -69,15 +69,15 @@ class Adapter(persist.Adapter):
     def is_filtered(self):
         return self._filtered
 
-    def load_filtered_policy(self, model, filter) -> None:
+    def load_filtered_policy(self, model, filter) ->None:
         """loads all policy rules from the storage."""
         query = self._session.query(self._db_class)
-        filters = self.filter_query(query, filter)
-        filters = filters.all()
-
-        for line in filters:
+        filtered_query = self.filter_query(query, filter)
+        lines = filtered_query.all()
+        for line in lines:
             persist.load_policy_line(str(line), model)
         self._filtered = True
+        self._commit()
 
     def filter_query(self, querydb, filter):
         if len(filter.ptype) > 0:
