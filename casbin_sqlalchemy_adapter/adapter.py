@@ -41,7 +41,7 @@ class Filter:
     v5 = []
 
 
-class Adapter(persist.Adapter):
+class Adapter():
     """the interface for Casbin adapters."""
 
     def __init__(self, engine, db_class=None, filtered=False):
